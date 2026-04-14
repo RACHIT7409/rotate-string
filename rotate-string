@@ -1,0 +1,54 @@
+// == Brute force == //
+
+/*
+class Solution {
+public:
+    bool rotateString(string s, string goal) {
+        int n=s.size();
+        string temp =s;
+  for(int i=0;i<n;i++){
+         char x=s[0];
+    for(int j=0;j<n-1;j++){
+              s[j]=s[j+1];
+               
+        }
+         s[n-1]=x;
+
+        if(s==goal){
+            return true ;
+            break;
+        }
+  }
+       return  false;
+    }
+};
+*/
+
+
+//  ==  OPTIMAL SOLUTION ==  //
+
+// ==   ADD THE SAME MATRIX BY IT SELF  ==  //
+
+
+class Solution {
+public:
+    bool rotateString(string s, string goal) {
+        
+        
+             if(s.size()!=goal.size()){
+                return false ;
+             }
+              string  temp =s+s;
+             
+             if(temp.contains(goal)){
+                return true;
+             }
+
+            //==or  == //
+            //   if(temp.find(goal)!=string::npos){
+            //     return true;
+            //  }
+
+             return false ;
+    }
+};
